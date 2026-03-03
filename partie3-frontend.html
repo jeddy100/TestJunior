@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau des Tâches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: gray;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        #searchInput {
+            margin-bottom: 20px;
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tableau des Tâches</h1>
+    <input type="text" id="searchInput" placeholder="Rechercher par projet ou par nom..." oninput="searchTasksByProject(this.value)">
+    <table id="taskTable">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Projet</th>
+                <th>Priorité</th>
+                <th>Raison du blocage</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</body>
+</html>
+<script>
+    const tasks = [
+        { name: 'Tâche 1', project: 'Projet A', priority: 'Haute', reason: 'En attente de ressources' },
+        { name: 'Tâche 2', project: 'Projet B', priority: 'Moyenne', reason: 'Blocage API' },
+        { name: 'Tâche 3', project: 'Projet C', priority: 'Basse', reason: 'Aucun' }
+    ];
+
+    function populateTable(data) {
+        const tbody = document.querySelector('#taskTable tbody');
+        tbody.innerHTML = '';
+        data.forEach(task => {
+            const row = tbody.insertRow();
+            row.insertCell(0).textContent = task.name;
+            row.insertCell(1).textContent = task.project;
+            row.insertCell(2).textContent = task.priority;
+            row.insertCell(3).textContent = task.reason;
+        });
+    }
+
+    populateTable(tasks);
+
+    function searchTasksByProject(projectName) {
+        const filteredTasks = tasks.filter(task => task.project.toLowerCase().includes(projectName.toLowerCase()) || task.name.toLowerCase().includes(projectName.toLowerCase()));
+        populateTable(filteredTasks);
+    }
+</script>
